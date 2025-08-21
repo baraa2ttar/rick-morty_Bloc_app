@@ -1,0 +1,22 @@
+import 'package:bloc/bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:meta/meta.dart';
+
+import '../../data/models/Character.dart';
+import '../../data/repos/Characters_repo.dart';
+
+part 'characters_state.dart';
+
+class CharactersCubit extends Cubit<CharactersState> {
+  final CharactersRepo charactersRepository;
+  late List<Character> characters;
+  CharactersCubit(this.charactersRepository) : super(CharactersInitial());
+
+  List<Character> getAllCharacters() {
+    charactersRepository.getAllCharacters().then((characters) {
+      emit(CharactersLoaded(characters));
+      this.characters = characters;
+    });
+    return characters;
+  }
+}
