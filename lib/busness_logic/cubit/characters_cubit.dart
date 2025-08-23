@@ -9,10 +9,10 @@ part 'characters_state.dart';
 
 class CharactersCubit extends Cubit<CharactersState> {
   final CharactersRepo charactersRepository;
-  late List<Character> characters;
+   List<dynamic> characters =[];
   CharactersCubit(this.charactersRepository) : super(CharactersInitial());
 
-  List<Character> getAllCharacters() {
+  List getAllCharacters() {
     charactersRepository.getAllCharacters().then((characters) {
       emit(CharactersLoaded(characters));
       this.characters = characters;
