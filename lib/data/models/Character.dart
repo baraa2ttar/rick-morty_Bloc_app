@@ -17,6 +17,7 @@ class Character {
     statusIfDeadOrAlive = json["status"] ?? "";
     species = json["species"] ?? "";
     gender = json["gender"] ?? "";
+
     origin = json["origin"] ?? {};
     location = json["location"] ?? {};
     episode = List<String>.from(json["episode"] ?? []);
